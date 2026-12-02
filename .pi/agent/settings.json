@@ -28,5 +28,8 @@
   },
   "skills": [
     "+../../.agents/skills/pyside6-ui-engineer/SKILL.md"
-  ]
+  ],
+  "piVim": {
+    "escape_sequence": "jk"
+  }
 }
