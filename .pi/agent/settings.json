@@ -5,9 +5,7 @@
     "npm:modern-web-guidance",
     {
       "source": "npm:pi-subagents",
-      "skills": [
-        "-skills/council-mode/SKILL.md"
-      ]
+      "skills": ["-skills/council-mode/SKILL.md"]
     },
     "npm:cc-safety-net",
     "npm:@zhexin/pi-agy",
@@ -26,10 +24,15 @@
   "pi-provider-omniroute": {
     "baseUrl": "http://docker-containers:20128/v1"
   },
-  "skills": [
-    "+../../.agents/skills/pyside6-ui-engineer/SKILL.md"
-  ],
+  "skills": ["+../../.agents/skills/pyside6-ui-engineer/SKILL.md"],
   "piVim": {
-    "escape_sequence": "jk"
+    "escape_sequence": "jk",
+    "cursor_shape": {
+      "normal": "block",
+      "insert": "bar",
+      "replace": "underline",
+      "visual": "block",
+      "visualLine": "block"
+    }
   }
 }
