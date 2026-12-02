@@ -1,7 +1,11 @@
 {
+  "artifactReviewPolicy": "agent-decides",
+  "copyOnSelect": false,
   "editor": "nvim",
   "editorMode": "vim",
-  "model": "Gemini 3.8 Flash (High)",
+  "model": "Claude Opus 4.6 (Thinking)",
+  "notifications": true,
+  "toolPermission": "proceed-in-sandbox",
   "trustedWorkspaces": [
     "/home/llaidlaw/Projects/deep_learning/music_classification",
     "/home/llaidlaw",
@@ -9,6 +13,9 @@
     "/home/llaidlaw/Projects/deep_learning/music_classification/src/modules",
     "/home/llaidlaw/.dotfiles-stow/.config/nvim/lua/plugins",
     "/home/llaidlaw/.config/nvim/lua/plugins",
-    "/home/llaidlaw/Projects/va-pyqt/src"
+    "/home/llaidlaw/Projects/va-pyqt/src",
+    "/home/llaidlaw/Projects/va-pyqt/src/va_pyqt",
+    "/home/llaidlaw/Projects/va-pyqt/src/va_pyqt/ui",
+    "/home/llaidlaw/local/natsumi-browser/installer"
   ]
 }
