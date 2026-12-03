@@ -9,7 +9,6 @@ return {
 		config = function()
 			local servers = {
 				"lua_ls",
-				"rust_analyzer",
 				"clangd",
 				"bashls",
 				"basedpyright",
