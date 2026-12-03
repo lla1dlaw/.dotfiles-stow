@@ -2,7 +2,7 @@ return {
 	"sylvanfranklin/omni-preview.nvim",
 	dependencies = {
 		-- Typst
-		{ "chomosuke/typst-preview.nvim", lazy = true },
+		{ "lla1dlaw/typst_previewer", lazy = true },
 		-- CSV
 		{ "hat0uma/csvview.nvim", lazy = true },
         { "toppair/peek.nvim", lazy = true, build = "deno task --quiet build:fast" },

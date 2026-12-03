@@ -29,6 +29,22 @@ return {
 				capabilities = require("blink.cmp").get_lsp_capabilities(),
 			})
 			vim.lsp.enable(servers)
+
+			-- Disable LSP semantic tokens globally so Treesitter provides instant, stable syntax styling
+			vim.api.nvim_create_autocmd("LspAttach", {
+				callback = function(args)
+					local client = vim.lsp.get_client_by_id(args.data.client_id)
+					if client then
+						client.server_capabilities.semanticTokensProvider = nil
+					end
+				end,
+			})
+
+			-- Responsive diagnostics display
+			vim.diagnostic.config({
+				severity_sort = true,
+				update_in_insert = false,
+			})
 		end,
 	},
 	{
@@ -45,8 +61,8 @@ return {
 			ensure_installed = {
 				"shellcheck",
 			},
-			auto_update = true,
-			run_on_start = true,
+			auto_update = false,
+			run_on_start = false,
 		},
 	},
 	{
