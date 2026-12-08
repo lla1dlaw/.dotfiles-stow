@@ -20,7 +20,6 @@ require("lazy").setup({
     { import="plugins" },
   },
   checker = { 
-    enabled=true,
-    notify = false,
+    enabled = false,
   },
 })

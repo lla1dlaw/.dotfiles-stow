@@ -16,10 +16,17 @@
 -- }
 --
 
--- In browser version of plugin
+-- In native GPU previewer plugin
 return {
-  'chomosuke/typst-preview.nvim',
-  ft = 'typst',
-  version = '1.*',
-  opts = {}, 
+	"lla1dlaw/typst_previewer",
+	build = ":TypstPreviewInstall",
+	ft = "typst",
+	opts = {
+		binary_path = "/home/llaidlaw/Projects/typst_previewer/target/release/typst-previewer",
+		keymaps = {
+			toggle = "<leader>tp",
+			open = "<leader>to",
+			close = "<leader>tc",
+		},
+	},
 }
