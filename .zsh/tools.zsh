@@ -24,8 +24,6 @@ nvm() {
     nvm "$@"
 }
 
-# linuxbrew shell environment setup
-eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 
 # fnm shell setup
 if command -v fnm &> /dev/null; then 

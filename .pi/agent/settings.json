@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.7.0",
+  "lastChangelogVersion": "1.8.0",
   "showHardwareCursor": true,
   "fullscreenCopyOnSelect": false,
   "packages": [
@@ -7,7 +7,9 @@
     "npm:modern-web-guidance",
     {
       "source": "npm:pi-subagents",
-      "skills": ["-skills/council-mode/SKILL.md"]
+      "skills": [
+        "-skills/council-mode/SKILL.md"
+      ]
     },
     "npm:cc-safety-net",
     "npm:@zhexin/pi-agy",
@@ -26,7 +28,9 @@
   "pi-provider-omniroute": {
     "baseUrl": "http://docker-containers:20128/v1"
   },
-  "skills": ["+../../.agents/skills/pyside6-ui-engineer/SKILL.md"],
+  "skills": [
+    "+../../.agents/skills/pyside6-ui-engineer/SKILL.md"
+  ],
   "piVim": {
     "escape_sequence": "jk",
     "cursor_shape": {
