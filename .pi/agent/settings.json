@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.9.1",
   "showHardwareCursor": true,
   "fullscreenCopyOnSelect": false,
   "packages": [
@@ -29,7 +29,7 @@
     "baseUrl": "http://docker-containers:20128/v1"
   },
   "skills": [
-    "+../../.agents/skills/pyside6-ui-engineer/SKILL.md"
+    "-../../.agents/skills/pyside6-ui-engineer/SKILL.md"
   ],
   "piVim": {
     "escape_sequence": "jk",
@@ -40,5 +40,6 @@
       "visual": "block",
       "visualLine": "block"
     }
-  }
+  },
+  "radiusIntroShown": true
 }
