@@ -124,7 +124,7 @@ return {
 		},
 
 		sources = {
-			default = { "lsp", "path", "snippets", "buffer" },
+			default = { "lsp", "path", "snippets" },
 			-- "cmdline" function REMOVED from here
 
 			providers = {
