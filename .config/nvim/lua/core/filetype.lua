@@ -1,5 +1,12 @@
 vim.filetype.add({
 	extension = {
-		ipynb = "ipynb", 
+		ipynb = "ipynb",
+	},
+	pattern = {
+		["%.zshrc"] = "zsh",
+		["%.zprofile"] = "zsh",
+		["%.zlogin"] = "zsh",
+		["%.zshenv"] = "zsh",
+		["%.zsh"] = "zsh",
 	},
 })

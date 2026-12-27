@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.10.0",
+  "lastChangelogVersion": "1.12.0",
   "showHardwareCursor": true,
   "fullscreenCopyOnSelect": false,
   "packages": [
@@ -8,7 +8,7 @@
     {
       "source": "npm:pi-subagents",
       "skills": [
-        "-skills/council-mode/SKILL.md"
+        "+skills/council-mode/SKILL.md"
       ]
     },
     "npm:cc-safety-net",
@@ -16,11 +16,12 @@
     "https://github.com/vvbzv/pi-i-have-adhd",
     "npm:@philogag/pi-provider-omniroute",
     "npm:pi-skills-manager",
-    "npm:@banh-me/pi-vim"
+    "npm:@banh-me/pi-vim",
+    "npm:pi-gemini-app"
   ],
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0"
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.91.0"
   },
   "markdown": {
     "mermaid": "streaming"
