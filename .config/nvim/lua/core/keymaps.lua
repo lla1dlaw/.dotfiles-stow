@@ -45,7 +45,31 @@ vim.api.nvim_create_autocmd("LspAttach", {
 			return { buffer = ev.buf, desc = desc }
 		end
 
-		vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts("[LSP] Go to definition"))
+		vim.keymap.set("n", "gd", function()
+			local tagname = vim.fn.expand("<cword>")
+			local from = vim.fn.getpos(".")
+			local win = vim.api.nvim_get_current_win()
+			vim.lsp.buf.definition({
+				on_list = function(list)
+					if not vim.api.nvim_win_is_valid(win) then
+						return
+					end
+					if #list.items == 1 then
+						local item = list.items[1]
+						local b = item.bufnr or vim.fn.bufadd(item.filename)
+						vim.cmd("normal! m'")
+						vim.fn.settagstack(win, { items = { { tagname = tagname, from = from } } }, "t")
+						vim.bo[b].buflisted = true
+						vim.api.nvim_win_set_buf(win, b)
+						vim.api.nvim_win_set_cursor(win, { item.lnum, math.max(0, item.col - 1) })
+						vim.cmd("normal! zvzz")
+					else
+						vim.fn.setqflist({}, " ", list)
+						vim.cmd("botright copen")
+					end
+				end,
+			})
+		end, opts("[LSP] Go to definition"))
 		vim.keymap.set("n", "gD", vim.lsp.buf.declaration, opts("[LSP] Go to declaration"))
 		vim.keymap.set("n", "gr", vim.lsp.buf.references, opts("[LSP] Find references"))
 		vim.keymap.set("n", "gi", vim.lsp.buf.implementation, opts("[LSP] Go to implementation"))

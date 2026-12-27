@@ -72,10 +72,13 @@ return function(pack)
 			},
 		})
 
-		-- mason-lspconfig v2 automatically calls vim.lsp.enable() for installed servers
+		-- mason-lspconfig v2 automatically calls vim.lsp.enable() for installed servers.
+		-- Exclude rust_analyzer because ridx is the configured Rust LSP (lua/pack/rust.lua).
 		require("mason-lspconfig").setup({
 			ensure_installed = mason_servers,
-			automatic_enable = true,
+			automatic_enable = {
+				exclude = { "rust_analyzer" },
+			},
 		})
 
 		require("mason-tool-installer").setup({
