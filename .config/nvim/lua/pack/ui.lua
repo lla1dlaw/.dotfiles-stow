@@ -55,20 +55,32 @@ return function(pack)
 		})
 	end)
 
-	-- Inline diagnostics (native virtual_text is disabled in lua/pack/lsp.lua)
+	-- Inline diagnostics (native virtual_text is disabled in lua/pack/lsp.lua).
+	-- Note: tiny-inline-diagnostic expects settings nested inside `options`.
 	pack.on_event({ "LspAttach", "DiagnosticChanged" }, function()
 		pack.packadd("tiny-inline-diagnostic.nvim")
 		require("tiny-inline-diagnostic").setup({
-			add_messages = { display_count = true },
-			multilines = { enabled = true, always_show = true },
-			show_source = { enabled = true },
+			preset = "modern",
+			options = {
+				add_messages = { display_count = true },
+				multilines = { enabled = true, always_show = true },
+				show_source = { enabled = true },
+				override_open_float = true,
+				severity = {
+					vim.diagnostic.severity.ERROR,
+					vim.diagnostic.severity.WARN,
+					vim.diagnostic.severity.INFO,
+					vim.diagnostic.severity.HINT,
+				},
+			},
 		})
 	end)
 
-	-- Keymap hints
+	-- Keymap hints (sorted: buffer-local first, then groups, then alphabetical)
 	local function load_which_key()
 		pack.packadd("which-key.nvim")
 		require("which-key").setup({
+			sort = { "local", "order", "group", "alphanum", "mod" },
 			spec = {
 				{ "<leader>b", group = "Buffer" },
 				{ "<leader>c", group = "Code / Crates" },

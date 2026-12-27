@@ -66,8 +66,21 @@ maximize = true
 window-padding-x = 0
 window-padding-y = 0
 
-# make zsh the default shell
-command = /usr/bin/zsh -l -i
+# ---------- startup performance -----------
+# Skip transient systemd scope creation per surface (~100ms savings per
+# window/tab/split; trades away per-surface cgroup OOM/CPU isolation).
+linux-cgroup = never
+
+# Keep the single-instance daemon warm after closing the last window so
+# subsequent launches skip GTK/EGL/fontconfig cold start (~1s).
+# Alternative: set quit-after-last-window-closed = true with
+# quit-after-last-window-closed-delay = 10m
+quit-after-last-window-closed = false
+
+# Default shell is already /usr/bin/zsh (SHELL and passwd). Removing the
+# explicit `command = /usr/bin/zsh -l -i` avoids the `/bin/sh -c` wrapper and
+# redundant login-shell (-l) sourcing on every new window/tab/split.
+# Use `command = direct:/usr/bin/zsh` if you ever want to pin it explicitly.
 
 # keybinds
 # keybind = ctrl+-=close_surface

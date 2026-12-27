@@ -14,3 +14,8 @@ vim.o.colorcolumn = "80"
 -- Responsiveness and visual stability
 vim.o.updatetime = 200
 vim.o.signcolumn = "yes"
+
+-- Native fuzzy command-line tab-complete popup menu (fallback & Ex commands)
+vim.o.wildmode = "longest:full,full"
+vim.o.wildoptions = "pum,fuzzy"
+vim.o.wildignorecase = true

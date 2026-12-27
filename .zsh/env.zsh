@@ -37,7 +37,6 @@ path=(
   "/home/linuxbrew/.linuxbrew/sbin"
   "/home/linuxbrew/.linuxbrew/opt/zig@0.14/bin"
   "$HOME/miniforge3/bin"
-  "$HOME/miniconda3/condabin"
   "$HOME/.nvm/versions/node/v24.2.0/bin"
   "$PNPM_HOME"
   "$BUN_INSTALL/bin"

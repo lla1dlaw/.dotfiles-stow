@@ -1,63 +1,30 @@
 return function(pack)
-	-- rustaceanvim MUST be configured via vim.g.rustaceanvim before it is activated.
-	-- Do NOT set this in after/ftplugin/rust.lua and do NOT call vim.lsp.enable("rust_analyzer").
-	local check_cmd = vim.fn.executable("cargo-clippy") == 1 and "clippy" or "check"
+	-- Native Neovim 0.12 LSP config for ridx (Rust Intelligence).
+	-- Prefers Cargo.lock as root so workspace members open the workspace index.
+	vim.lsp.config("ridx", {
+		cmd = { "ridx" },
+		filetypes = { "rust" },
+		root_dir = function(bufnr, on_dir)
+			local root = vim.fs.root(bufnr, "Cargo.lock") or vim.fs.root(bufnr, "Cargo.toml")
+			if root then
+				on_dir(root)
+			end
+		end,
+		on_attach = function(client, bufnr)
+			-- Turn on native inlay hints for Rust buffers by default (toggle anytime with <leader>th)
+			if vim.lsp.inlay_hint and client:supports_method("textDocument/inlayHint") then
+				vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
+			end
+		end,
+	})
+	vim.lsp.enable("ridx")
 
-	---@type rustaceanvim.Opts
-	vim.g.rustaceanvim = {
-		tools = {
-			hover_actions = {
-				replace_builtin_hover = true,
-			},
-			code_actions = {
-				ui_select_fallback = true,
-			},
-			test_executor = "background",
-			float_win_config = {
-				border = "rounded",
-			},
-		},
-		server = {
-			default_settings = {
-				["rust-analyzer"] = {
-					cargo = {
-						allFeatures = true,
-						buildScripts = { enable = true },
-					},
-					checkOnSave = true,
-					check = {
-						command = check_cmd,
-						extraArgs = check_cmd == "clippy" and { "--no-deps" } or {},
-					},
-					procMacro = {
-						enable = true,
-					},
-					diagnostics = {
-						enable = true,
-					},
-					inlayHints = {
-						bindingModeHints = { enable = false },
-						chainingHints = { enable = true },
-						closingBraceHints = { enable = true, minLines = 25 },
-						closureReturnTypeHints = { enable = "with_block" },
-						lifetimeElisionHints = { enable = "skip_trivial" },
-						parameterHints = { enable = true },
-						typeHints = { enable = true },
-					},
-				},
-			},
-			on_attach = function(_, bufnr)
-				-- Turn on native inlay hints for Rust buffers by default (toggle anytime with <leader>th)
-				if vim.lsp.inlay_hint then
-					vim.lsp.inlay_hint.enable(true, { bufnr = bufnr })
-				end
-			end,
-		},
-	}
-
-	-- rustaceanvim handles its own lazy initialization (only spawns rust-analyzer on Rust files).
-	-- Activating it on BufReadPre/BufNewFile isn't safe for ftplugin detection, so load eagerly (tiny cost).
-	pack.packadd("rustaceanvim")
+	vim.api.nvim_create_user_command("RidxIndex", function(opts)
+		require("pack.ridx_helpers").reindex(opts.bang)
+	end, { bang = true, desc = "Build/refresh ridx index (add ! for --all-features)" })
+	vim.api.nvim_create_user_command("RidxStatus", function()
+		require("pack.ridx_helpers").status()
+	end, { desc = "Show ridx server status" })
 
 	-- In-buffer Rust documentation browser (renders docs.rs & std as navigable Markdown buffers).
 	-- Override its default <leader>rd so it never conflicts with :RustLsp renderDiagnostic.

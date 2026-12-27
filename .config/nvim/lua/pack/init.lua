@@ -74,17 +74,20 @@ function M.on_cmd(cmds, loader)
 		loader()
 	end
 
+	local existing = vim.api.nvim_get_commands({})
 	for _, c in ipairs(cmds) do
-		vim.api.nvim_create_user_command(c, function(cmd_opts)
-			ensure()
-			local parts = { c }
-			if cmd_opts.args and cmd_opts.args ~= "" then
-				table.insert(parts, cmd_opts.args)
-			end
-			local prefix = cmd_opts.range > 0 and (cmd_opts.line1 .. "," .. cmd_opts.line2) or ""
-			local bang = cmd_opts.bang and "!" or ""
-			vim.cmd(prefix .. c .. bang .. (cmd_opts.args ~= "" and (" " .. cmd_opts.args) or ""))
-		end, { nargs = "*", bang = true, range = true, desc = "Lazy-load " .. c })
+		if not existing[c] then
+			vim.api.nvim_create_user_command(c, function(cmd_opts)
+				ensure()
+				local parts = { c }
+				if cmd_opts.args and cmd_opts.args ~= "" then
+					table.insert(parts, cmd_opts.args)
+				end
+				local prefix = cmd_opts.range > 0 and (cmd_opts.line1 .. "," .. cmd_opts.line2) or ""
+				local bang = cmd_opts.bang and "!" or ""
+				vim.cmd(prefix .. c .. bang .. (cmd_opts.args ~= "" and (" " .. cmd_opts.args) or ""))
+			end, { nargs = "*", bang = true, range = true, desc = "Lazy-load " .. c })
+		end
 	end
 end
 
@@ -200,8 +203,7 @@ vim.pack.add({
 	-- Treesitter
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
 
-	-- Rust
-	{ src = "https://github.com/mrcjkb/rustaceanvim", version = vim.version.range("^9") },
+	-- Rust (ridx LSP; rustaceanvim removed)
 	{ src = "https://github.com/saecki/crates.nvim", version = "stable" },
 	"https://github.com/jugarpeupv/rust-docs.nvim",
 

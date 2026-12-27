@@ -17,7 +17,8 @@
     "npm:@philogag/pi-provider-omniroute",
     "npm:pi-skills-manager",
     "npm:@banh-me/pi-vim",
-    "npm:pi-gemini-app"
+    "npm:pi-gemini-app",
+    "npm:@juicesharp/rpiv-ask-user-question"
   ],
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0",

@@ -1,9 +1,17 @@
 return function(pack)
-	-- Diagnostics: native virtual_text disabled because tiny-inline-diagnostic.nvim renders them
+	-- Diagnostics: native virtual_text disabled because tiny-inline-diagnostic.nvim renders them.
+	-- Sorted by severity (ERROR -> WARN -> INFO -> HINT) across signs, floats, and quickfix.
 	vim.diagnostic.config({
 		severity_sort = true,
 		update_in_insert = false,
 		virtual_text = false,
+		float = {
+			border = "rounded",
+			source = "if_many",
+			header = "",
+			prefix = "",
+			severity_sort = true,
+		},
 	})
 
 	-- Selective semantic tokens: keep enabled for Rust (and general LSPs),
@@ -24,7 +32,7 @@ return function(pack)
 		end,
 	})
 
-	-- rust_analyzer is managed exclusively by rustaceanvim (see lua/pack/rust.lua)
+	-- ridx (Rust LSP) is configured directly in lua/pack/rust.lua
 	local servers = {
 		"lua_ls",
 		"clangd",

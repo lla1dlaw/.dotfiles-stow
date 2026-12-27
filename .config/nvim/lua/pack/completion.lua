@@ -11,16 +11,46 @@ return function(pack)
 			},
 
 			cmdline = {
+				enabled = true,
+				keymap = {
+					preset = "cmdline",
+					["<Tab>"] = { "show_and_insert", "select_next", "fallback" },
+					["<S-Tab>"] = { "show_and_insert", "select_prev", "fallback" },
+					["<CR>"] = { "accept_and_enter", "fallback" },
+				},
+				completion = {
+					menu = { auto_show = true },
+					list = {
+						selection = {
+							preselect = false,
+							auto_insert = true,
+						},
+					},
+					ghost_text = { enabled = true },
+				},
 				sources = function()
 					local cmdtype = vim.fn.getcmdtype()
 					if cmdtype == "/" or cmdtype == "?" then
 						return { "buffer" }
 					end
 					if cmdtype == ":" then
-						return { "cmdline" }
+						return { "cmdline", "path" }
 					end
 					return {}
 				end,
+			},
+
+			-- Relevance-sorted fuzzy matching (Rust SIMD matcher + frecency + proximity)
+			fuzzy = {
+				implementation = "prefer_rust_with_warning",
+				use_proximity = true,
+				frecency = { enabled = true },
+				sorts = {
+					"exact", -- exact matches always beat partial matches
+					"score", -- fuzzy score + frecency + proximity
+					"sort_text", -- LSP server's own relevance order
+					"label", -- deterministic tie-break
+				},
 			},
 
 			completion = {
@@ -88,10 +118,10 @@ return function(pack)
 			sources = {
 				default = { "lsp", "path", "snippets" },
 				providers = {
-					lsp = { score_offset = 0 },
-					path = { min_keyword_length = 0 },
-					snippets = { min_keyword_length = 0 },
-					buffer = { min_keyword_length = 0, max_items = 5 },
+					lsp = { score_offset = 4 },
+					path = { min_keyword_length = 0, score_offset = 3 },
+					snippets = { min_keyword_length = 0, score_offset = 1 },
+					buffer = { min_keyword_length = 0, max_items = 5, score_offset = -3 },
 				},
 			},
 		})

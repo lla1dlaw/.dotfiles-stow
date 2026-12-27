@@ -29,8 +29,9 @@ return function(pack)
 	-- Eagerly replace netrw only when Neovim was launched on a directory
 	if vim.fn.argc() > 0 and vim.fn.isdirectory(vim.fn.argv(0) --[[@as string]]) == 1 then
 		load_oil()
+	else
+		pack.on_cmd({ "Oil" }, load_oil)
 	end
-	pack.on_cmd({ "Oil" }, load_oil)
 	pack.on_key("n", "<leader>-", load_oil, function()
 		vim.cmd("Oil")
 	end, { desc = "[Find] Open parent directory (Oil)" })
@@ -79,8 +80,8 @@ return function(pack)
 		require("telescope.builtin").grep_string()
 	end, { desc = "[Find] Grep word under cursor" })
 	pack.on_key("n", "<leader>fd", load_telescope, function()
-		require("telescope.builtin").diagnostics()
-	end, { desc = "[Find] Diagnostics" })
+		require("telescope.builtin").diagnostics({ sort_by = "severity" })
+	end, { desc = "[Find] Diagnostics (severity sorted)" })
 	pack.on_key("n", "<leader>fs", load_telescope, function()
 		require("telescope.builtin").lsp_document_symbols()
 	end, { desc = "[Find] Document symbols" })
